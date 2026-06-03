@@ -1,0 +1,798 @@
+
+<h2 class="sr-only">ASK Locksmith comprehensive task list with 42 tasks across 5 phases, dependencies, effort estimates, acceptance criteria, WBS, critical path, and risk register — derived directly from phase 0 specification documents.</h2>
+
+<style>
+*{box-sizing:border-box}
+.pm{font-family:var(--font-sans);color:var(--color-text-primary);padding:.5rem 0 2.5rem}
+.hd{border-left:3px solid #185FA5;padding:.75rem 0 .75rem 1rem;margin-bottom:1.75rem}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;background:#E6F1FB;color:#0C447C;border-radius:4px;padding:3px 10px;margin-bottom:10px}
+.ttl{font-size:22px;font-weight:500;margin:0 0 4px}
+.sub{font-size:14px;color:var(--color-text-secondary);margin:0}
+.sh{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-secondary);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.sh::after{content:'';flex:1;height:.5px;background:var(--color-border-tertiary)}
+.sec{margin-bottom:2rem}
+.card{background:var(--color-background-primary);border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.div{height:.5px;background:var(--color-border-tertiary);margin:10px 0}
+.pill{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:3px;white-space:nowrap}
+.pc{background:#A32D2D;color:#FCEBEB}
+.ph{background:#854F0B;color:#FAEEDA}
+.pm2{background:#185FA5;color:#E6F1FB}
+.pn{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.pg{background:#3B6D11;color:#EAF3DE}
+.pp{background:#3C3489;color:#EEEDFE}
+
+.kpi{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.85rem 1rem}
+.kl{font-size:12px;color:var(--color-text-secondary);margin:0 0 4px}
+.kv{font-size:22px;font-weight:500;margin:0;line-height:1.2}
+.ks{font-size:11px;color:var(--color-text-tertiary);margin:2px 0 0}
+
+.phase-header{padding:8px 12px;border-radius:var(--border-radius-md);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between}
+.ph1{background:#FCEBEB;border-left:3px solid #A32D2D;border-radius:0}
+.ph2{background:#FAEEDA;border-left:3px solid #854F0B;border-radius:0}
+.ph3{background:#E6F1FB;border-left:3px solid #185FA5;border-radius:0}
+.ph4{background:#EAF3DE;border-left:3px solid #3B6D11;border-radius:0}
+.ph5{background:#EEEDFE;border-left:3px solid #3C3489;border-radius:0}
+.phase-title{font-size:13px;font-weight:500;margin:0}
+.phase-meta{font-size:11px;color:var(--color-text-secondary)}
+
+.task{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:9px 0;border-bottom:.5px solid var(--color-border-tertiary);align-items:start}
+.task:last-child{border-bottom:none}
+.task-id{font-size:11px;font-family:var(--font-mono);color:var(--color-text-tertiary);font-weight:500;padding-top:2px}
+.task-name{font-size:13px;font-weight:500;margin:0 0 3px}
+.task-spec{font-size:11px;color:#185FA5;margin:0 0 3px;font-style:italic;line-height:1.4}
+.task-ac{font-size:11px;color:var(--color-text-secondary);margin:0 0 4px;line-height:1.5}
+.task-dep{font-size:10px;color:var(--color-text-tertiary);font-family:var(--font-mono)}
+.task-pts{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.pts-val{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.pts-lbl{font-size:10px;color:var(--color-text-tertiary)}
+
+.wbs-row{display:flex;gap:10px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary);align-items:center}
+.wbs-row:last-child{border-bottom:none}
+.wbs-id{font-size:11px;font-family:var(--font-mono);color:var(--color-text-tertiary);width:52px;flex-shrink:0}
+.wbs-name{font-size:12px;flex:1}
+.wbs-pts{font-size:12px;font-weight:500;width:32px;text-align:right;flex-shrink:0}
+.wbs-bar-wrap{width:80px;flex-shrink:0}
+.wbs-bar-bg{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.wbs-bar-fill{height:100%;border-radius:3px}
+
+.cp-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.cp-row:last-child{border-bottom:none}
+.cp-id{font-size:11px;font-family:var(--font-mono);color:var(--color-text-tertiary);width:52px;flex-shrink:0}
+.cp-name{font-size:12px;flex:1}
+.cp-arrow{font-size:11px;color:var(--color-text-tertiary);flex-shrink:0}
+
+.risk-row{display:flex;gap:10px;padding:8px 0;border-bottom:.5px solid var(--color-border-tertiary);align-items:flex-start}
+.risk-row:last-child{border-bottom:none}
+.risk-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.rd-h{background:#A32D2D}
+.rd-m{background:#854F0B}
+.rd-l{background:#3B6D11}
+.risk-name{font-size:13px;font-weight:500;margin:0 0 2px}
+.risk-src{font-size:11px;color:#185FA5;font-style:italic;margin:0 0 2px}
+.risk-mit{font-size:11px;color:var(--color-text-secondary);margin:0;line-height:1.4}
+
+.ft{margin-top:1.5rem;padding-top:1rem;border-top:.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center}
+.ft-meta{font-size:12px;color:var(--color-text-secondary);margin:0}
+.ft-role{font-size:12px;font-weight:500;color:#185FA5}
+</style>
+
+<div class="pm">
+
+<div class="hd">
+  <div class="badge"><i class="ti ti-list-check" aria-hidden="true"></i> Senior Project Manager · Task List v1.0</div>
+  <p class="ttl">ASK Locksmith — implementation task list</p>
+  <p class="sub">42 tasks · 5 phases · spec-sourced acceptance criteria · June 2026</p>
+</div>
+
+<div class="four" style="margin-bottom:1.75rem">
+  <div class="kpi"><p class="kl">Total story points</p><p class="kv">147</p><p class="ks">~6 developer-weeks</p></div>
+  <div class="kpi"><p class="kl">Critical path tasks</p><p class="kv">14</p><p class="ks">T1→T14 sequential</p></div>
+  <div class="kpi"><p class="kl">Phase 1 (triage)</p><p class="kv">32 pts</p><p class="ks">Must complete week 2</p></div>
+  <div class="kpi"><p class="kl">Phases defined</p><p class="kv">5</p><p class="ks">Triage→Scale</p></div>
+</div>
+
+<div class="sec">
+<p class="sh">Phase 1 — technical triage <span style="font-size:11px;font-weight:400;color:var(--color-text-secondary)">weeks 1–2 · 32 pts · all critical</span></p>
+<div class="card" style="padding:0.85rem 1.1rem">
+
+<div class="phase-header ph1">
+  <p class="phase-title" style="color:#791F1F">P1 — fix all critical on-page errors</p>
+  <span class="phase-meta">spec: "SEO Optimization Plan § 1. Fix All Critical On-Page Errors"</span>
+</div>
+
+<div class="task">
+  <span class="task-id">T-01</span>
+  <div>
+    <p class="task-name">Write keyword-rich H1 for homepage</p>
+    <p class="task-spec">"Write keyword-rich H1 for the homepage: 'NYC Locksmith Services — Residential, Commercial &amp; Emergency'"</p>
+    <p class="task-ac">AC: homepage has exactly one non-empty &lt;h1&gt; tag containing target keywords; validated with browser devtools and Screaming Frog crawl; Google Search Console shows no missing H1 warning</p>
+    <p class="task-dep">Deps: none · Blocker for: T-10</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-02</span>
+  <div>
+    <p class="task-name">Rewrite About Us meta description</p>
+    <p class="task-spec">"Rewrite all meta descriptions — natural, compelling, keyword-aware (no stuffing)" · "The About Us meta description contains a raw comma-separated keyword list… must be replaced immediately"</p>
+    <p class="task-ac">AC: About Us meta description is a grammatically complete sentence ≤160 chars; contains no comma-separated keyword lists; passes Google's meta description preview without truncation</p>
+    <p class="task-dep">Deps: none</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">1</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-03</span>
+  <div>
+    <p class="task-name">Fix 6 images missing alt text on homepage</p>
+    <p class="task-spec">"Fix 6 images missing alt text on the homepage" — audit identified "6 of 41 on homepage" with missing alt</p>
+    <p class="task-ac">AC: all 41 homepage images have non-empty alt attributes; decorative images use alt=""; axe-core audit reports zero "image-alt" violations; confirmed in Lighthouse accessibility audit</p>
+    <p class="task-dep">Deps: none · Sprint: alongside T-01</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-04</span>
+  <div>
+    <p class="task-name">Restore broken /faqs/ page</p>
+    <p class="task-spec">"Restore the broken /faqs/ page (currently redirects to Contact Us)" — audit: "FAQ Page (/faqs/) — Broken — redirects to Contact Us — Critical"</p>
+    <p class="task-ac">AC: GET /faqs/ returns HTTP 200; page renders FAQ content; no 301/302 redirect to /contact-us/; confirmed via curl and browser; links from homepage FAQ preview resolve correctly</p>
+    <p class="task-dep">Deps: none · Blocker for: T-12, T-23</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-05</span>
+  <div>
+    <p class="task-name">Enable BC native sitemap and submit to GSC</p>
+    <p class="task-spec">"Generate sitemap.xml through BigCommerce admin settings · Submit to Google Search Console and Bing Webmaster Tools · Add the Sitemap directive to robots.txt" — audit: "XML Sitemap — Does not exist (404 error) — Critical"</p>
+    <p class="task-ac">AC: /sitemap.xml returns HTTP 200 with valid XML; sitemap directive present in robots.txt; sitemap submitted and showing "Success" status in GSC; Bing Webmaster Tools submission confirmed</p>
+    <p class="task-dep">Deps: none</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">1</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-06</span>
+  <div>
+    <p class="task-name">Inject LocalBusiness/Locksmith schema on homepage</p>
+    <p class="task-spec">"LocalBusiness / Locksmith schema on the homepage — enables Google rich results and map pack signals" — schema file schema-localbusiness-homepage.json already drafted</p>
+    <p class="task-ac">AC: homepage &lt;head&gt; contains &lt;script type="application/ld+json"&gt; with @type ["Locksmith","LocalBusiness"]; Google Rich Results Test returns zero errors; schema includes address, telephone, openingHours, areaServed, sameAs fields from spec file</p>
+    <p class="task-dep">Deps: T-01 · Blocker for: T-10</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-07</span>
+  <div>
+    <p class="task-name">Deploy llms.txt via Cloudflare Worker</p>
+    <p class="task-spec">"Create and deploy llms.txt at the site root · Map all services, products, and key pages for AI discovery" — audit: "AI Search Visibility (llms.txt) — Not present — Critical" · file already drafted</p>
+    <p class="task-ac">AC: GET asklocksmith247.com/llms.txt returns HTTP 200 with Content-Type: text/plain; file content matches approved llms.txt spec; confirmed accessible by curl without redirect; Cloudflare Worker active in CF dashboard</p>
+    <p class="task-dep">Deps: DNS on Cloudflare confirmed · Blocker for: none (standalone)</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-08</span>
+  <div>
+    <p class="task-name">Inject GTM container into base.html</p>
+    <p class="task-spec">"Single GTM container snippet into base.html · Configure GA4 tag, tel: click event trigger for call tracking" — system arch: "GTM in base.html — one deploy"</p>
+    <p class="task-ac">AC: GTM container snippet present in &lt;head&gt; and &lt;body&gt; of base.html; GA4 pageview firing on all pages confirmed in GTM preview mode; tel: link click event triggering in GTM debug; no render-blocking behaviour</p>
+    <p class="task-dep">Deps: none · Blocker for: T-38</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-09</span>
+  <div>
+    <p class="task-name">Add GSC meta verification tag to head.html</p>
+    <p class="task-spec">"Google Search Console verification via meta tag in head.html partial" — ux-arch: "GSC verification: trivial — meta tag + GSC submit"</p>
+    <p class="task-ac">AC: GSC property shows "Verified" status; meta tag present in page &lt;head&gt; on all templates; confirmation email from Google received</p>
+    <p class="task-dep">Deps: T-05</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">1</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-10</span>
+  <div>
+    <p class="task-name">Add skip-link and id="main-content" to base.html</p>
+    <p class="task-spec">"&lt;a href='#main-content' class='skip-link'&gt; must be first focusable element in &lt;body&gt;" — ux-arch accessibility: "WCAG 2.1 AA baseline · skip link + landmark roles"</p>
+    <p class="task-ac">AC: first focusable element on tab is skip-link that becomes visible on focus; &lt;main id="main-content"&gt; present; NVDA/VoiceOver announces landmark correctly; axe-core: zero "skip-link" violations</p>
+    <p class="task-dep">Deps: T-01</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">1</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-11</span>
+  <div>
+    <p class="task-name">Load theme-manager.js in &lt;head&gt; before CSS</p>
+    <p class="task-spec">"Include this script in &lt;head&gt; before DOM parse to prevent FOUC" — file delivered in foundation package</p>
+    <p class="task-ac">AC: theme-manager.js is first &lt;script&gt; in &lt;head&gt;, before any &lt;link rel="stylesheet"&gt;; returning dark-mode user sees no flash of light theme on load; localStorage key 'ask-theme' persists across page navigations</p>
+    <p class="task-dep">Deps: none</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">1</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-12</span>
+  <div>
+    <p class="task-name">Inject FAQPage schema on /faqs/ page</p>
+    <p class="task-spec">"FAQPage schema on the restored FAQ page — directly targets Google AI Overviews" — schema-faqpage.json already drafted with 8 Q&amp;A pairs</p>
+    <p class="task-ac">AC: /faqs/ &lt;head&gt; contains valid FAQPage JSON-LD; all 8 Q&amp;A pairs from spec file present; Google Rich Results Test confirms FAQPage eligibility; no schema errors in GSC Enhancement report</p>
+    <p class="task-dep">Deps: T-04</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+</div>
+</div>
+
+<div class="sec">
+<p class="sh">Phase 2 — LSA launch <span style="font-size:11px;font-weight:400;color:var(--color-text-secondary)">weeks 1–4 · 18 pts · runs parallel to phase 1</span></p>
+<div class="card" style="padding:0.85rem 1.1rem">
+
+<div class="phase-header ph2">
+  <p class="phase-title" style="color:#633806">P2 — Google local services ads setup</p>
+  <span class="phase-meta">spec: "What We Will Do § 1–5"</span>
+</div>
+
+<div class="task">
+  <span class="task-id">T-13</span>
+  <div>
+    <p class="task-name">Create and configure LSA account</p>
+    <p class="task-spec">"Create and fully configure your Google Local Services Ads account · Set service categories: Locksmith, Key Duplication, Lock Installation, Emergency Lockout · Define service area: Manhattan, all NYC boroughs"</p>
+    <p class="task-ac">AC: LSA account created under client's Google account; all 4 service categories set; service area includes Manhattan + 5 boroughs; weekly budget configured; account visible in LSA dashboard</p>
+    <p class="task-dep">Deps: client Google account access · Blocker for: T-14, T-15</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-14</span>
+  <div>
+    <p class="task-name">Submit Google Guaranteed verification documents</p>
+    <p class="task-spec">"Guide you through the background check and license verification process · Submit proof of insurance and locksmith licensing documentation · Obtain the Google Guaranteed badge"</p>
+    <p class="task-ac">AC: background check initiated for all listed technicians; insurance certificate submitted; locksmith license submitted; Google sends verification confirmation email; badge status shows "Pending" or "Verified" in LSA dashboard</p>
+    <p class="task-dep">Deps: T-13 · Note: 2–4 week Google processing time — start week 1</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-15</span>
+  <div>
+    <p class="task-name">Optimise LSA profile with photos and descriptions</p>
+    <p class="task-spec">"Professional business photos for the LSA profile · Service descriptions written for maximum conversion · Availability settings configured including emergency hours"</p>
+    <p class="task-ac">AC: minimum 3 professional photos uploaded; all service descriptions filled; emergency availability hours match (212) 840-6200 phone availability; profile preview shows complete listing</p>
+    <p class="task-dep">Deps: T-13</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-16</span>
+  <div>
+    <p class="task-name">Configure LSA conversion tracking in GTM</p>
+    <p class="task-spec">"LSA call conversion tag fires on tel: link click events captured by GTM" — arch spec: "tel: link click → GA4 event: phone_call_click · LSA conversion pixel"</p>
+    <p class="task-ac">AC: GTM trigger fires on all &lt;a href="tel:"&gt; clicks sitewide; LSA conversion pixel fires on same trigger; verified in GTM preview mode; GA4 DebugView shows phone_call_click event</p>
+    <p class="task-dep">Deps: T-08, T-13</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-17</span>
+  <div>
+    <p class="task-name">Set up NiceJob review automation</p>
+    <p class="task-spec">"Post-service review request workflow (text / email) · Target: 25+ new Google reviews within 90 days of launch" — ux-arch: "Post-service SMS review request within 1 hour of job close"</p>
+    <p class="task-ac">AC: NiceJob account connected to Google Business Profile; SMS template configured with GBP review deep-link; test SMS received on client phone; workflow documented for technicians; Zapier trigger configured from order webhook</p>
+    <p class="task-dep">Deps: client GBP access · Cost: $75/mo approved</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-18</span>
+  <div>
+    <p class="task-name">Configure BC webhook → Zapier → NiceJob event chain</p>
+    <p class="task-spec">"Trigger: form submission → NiceJob review request" — arch: "BC webhook store/order/created → Zapier endpoint → NiceJob trigger · HMAC signature verified in Zapier first step"</p>
+    <p class="task-ac">AC: BC order.created webhook POSTs to Zapier; Zapier verifies HMAC signature; NiceJob review request created for customer; end-to-end test with dummy order completes without error; invalid lead dispute workflow documented</p>
+    <p class="task-dep">Deps: T-17</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-19</span>
+  <div>
+    <p class="task-name">BC admin security hardening</p>
+    <p class="task-spec">"MFA enforced for all admin accounts · Admin IP allowlist · Session timeout: 30 minutes · Minimum password: 16 characters · API tokens: one token per integration"</p>
+    <p class="task-ac">AC: MFA enabled and confirmed for all BC admin accounts; session timeout set to 30 min; IP allowlist configured if static IP available; API token created with read-only scope for CF Worker; separate token for any future integrations</p>
+    <p class="task-dep">Deps: none · Must complete before any live deployment</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+</div>
+</div>
+
+<div class="sec">
+<p class="sh">Phase 3 — homepage redesign <span style="font-size:11px;font-weight:400;color:var(--color-text-secondary)">weeks 3–6 · 44 pts</span></p>
+<div class="card" style="padding:0.85rem 1.1rem">
+
+<div class="phase-header ph3">
+  <p class="phase-title" style="color:#0C447C">P3 — homepage rebuild + theme foundation</p>
+  <span class="phase-meta">spec: "Website Redesign § What the Redesign Will Deliver"</span>
+</div>
+
+<div class="task">
+  <span class="task-id">T-20</span>
+  <div>
+    <p class="task-name">Import CSS foundation files into Stencil</p>
+    <p class="task-spec">Foundation package delivered: design-system.css, layout.css, components.css — "Import in correct load order; design-system first"</p>
+    <p class="task-ac">AC: all three CSS files imported in base.html in documented order; no BC Stencil variable conflicts; Lighthouse reports no render-blocking CSS; dark mode toggle functional on first load</p>
+    <p class="task-dep">Deps: T-11 · Blocker for: T-21 through T-28</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-21</span>
+  <div>
+    <p class="task-name">Build emergency bar (mobile only)</p>
+    <p class="task-spec">"Emergency lockout banner visible before scrolling on mobile" — ux-arch: ".emergency-bar — mobile only, orange, above main header; hidden on desktop ≥1024px"</p>
+    <p class="task-ac">AC: bar visible above header on viewports ≤1023px; hidden via display:none on ≥1024px; displays (212) 840-6200 as tap-to-call link; brand orange background (#E07B1A); renders in both light and dark theme</p>
+    <p class="task-dep">Deps: T-20</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-22</span>
+  <div>
+    <p class="task-name">Build sticky header with logo + nav + phone pill</p>
+    <p class="task-spec">"Sticky header with tap-to-call on all mobile screens" — ux-arch: "site-header: sticky, z-index:200; nav__phone pill on desktop; nav__hamburger on mobile; logo: transparent PNG, 40px mobile / 48px desktop"</p>
+    <p class="task-ac">AC: header sticks on scroll on all pages; logo uses ask-locksmith-shield-keyhole-light-transparent.png; phone pill visible on desktop ≥1024px; hamburger visible on mobile; all nav links keyboard-accessible with visible focus states; min-height 44px all interactive elements</p>
+    <p class="task-dep">Deps: T-20, T-21 · Blocker for: T-23, T-24</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">5</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-23</span>
+  <div>
+    <p class="task-name">Build hero section with H1, phone CTA, trust bar</p>
+    <p class="task-spec">"Hero section: 'NYC's Trusted Locksmith Since 1988' — large phone CTA + emergency button · Trust bar: Licensed | Bonded | Insured | Authorized Mul-T-Lock &amp; Medeco Dealer"</p>
+    <p class="task-ac">AC: hero contains H1 (matches T-01 keyword text); .phone-cta with (212) 840-6200 as href="tel:+12128406200"; .btn--emergency present; trust bar shows all 4 credentials; trust bar on navy background; all above fold on 375px viewport; LCP candidate is hero image with rel="preload"</p>
+    <p class="task-dep">Deps: T-01, T-22 · Blocker for: T-26</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">5</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-24</span>
+  <div>
+    <p class="task-name">Build services grid — 6 service cards</p>
+    <p class="task-spec">"Services grid: Emergency Lockout / Key Duplication / Lock Installation / Electronic Locks / CCTV" — ux-arch: ".grid-services — 1 col mobile, 2 col tablet, 3 col desktop; .service-card with icon, title, body, link"</p>
+    <p class="task-ac">AC: exactly 6 .service-card elements; each links to corresponding service page URL (with 301 redirects in place per T-31); grid reflows correctly at 320px, 480px, 1024px breakpoints; cards keyboard-accessible; hover state per design system</p>
+    <p class="task-dep">Deps: T-22</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">4</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-25</span>
+  <div>
+    <p class="task-name">Build testimonials section</p>
+    <p class="task-spec">"Testimonials section with star ratings and real customer quotes" — ux-arch: ".testimonial-card with stars, quote, avatar, name, context"</p>
+    <p class="task-ac">AC: minimum 3 .testimonial-card components with real customer quotes sourced from existing reviews; star display using brand orange; section visible on homepage; AggregateRating schema injected (prep for T-36)</p>
+    <p class="task-dep">Deps: T-20 · Requires: real review quotes from client</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-26</span>
+  <div>
+    <p class="task-name">Build FAQ preview section linking to /faqs/</p>
+    <p class="task-spec">"New FAQ Page: linked from the homepage and all service pages" — ux-arch: "FAQ preview (3 items linking to /faqs/)"</p>
+    <p class="task-ac">AC: 3 FAQ items visible on homepage using .faq-item accordion pattern; "View all FAQs" link navigates to /faqs/ (200 response); accordion keyboard-operable with aria-expanded; schema prep complete</p>
+    <p class="task-dep">Deps: T-04, T-23</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-27</span>
+  <div>
+    <p class="task-name">Build footer with address, phone, hours, map</p>
+    <p class="task-spec">"Google Map embed and address prominent in the footer" — llms.txt: "247 West 38th Street, New York, NY 10018 | (212) 840-6200 | Mon–Fri 8:00AM–5:30PM"</p>
+    <p class="task-ac">AC: footer displays exact address, phone as tel: link, and Mon–Fri 8:00AM–5:30PM hours; Google Maps embed present (sandbox iframe); footer nav links working; navy background; renders correctly in dark mode</p>
+    <p class="task-dep">Deps: T-20</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-28</span>
+  <div>
+    <p class="task-name">Validate LCP &lt;2.5s on mobile</p>
+    <p class="task-spec">"Target: Largest Contentful Paint (LCP) under 2.5 seconds on mobile" — ux-arch performance budget</p>
+    <p class="task-ac">AC: Lighthouse mobile audit on homepage shows LCP ≤2.5s; hero image has &lt;link rel="preload"&gt;; all below-fold images have loading="lazy"; Google Fonts loaded with display=swap; PageSpeed Insights mobile score ≥70</p>
+    <p class="task-dep">Deps: T-23, T-27 · Gate for: phase 4 launch</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-29</span>
+  <div>
+    <p class="task-name">WCAG 2.1 AA accessibility audit — homepage</p>
+    <p class="task-spec">"Run axe-core audit — zero critical violations" — ux-arch: "Tab through entire homepage keyboard-only — no traps · Screen reader test on hero + FAQ"</p>
+    <p class="task-ac">AC: axe-core browser extension reports zero critical and zero serious violations; all interactive elements reachable by keyboard in logical order; no focus traps; VoiceOver/NVDA test passes on hero, nav, FAQ, and footer; contrast checker confirms all text pairs meet 4.5:1 minimum</p>
+    <p class="task-dep">Deps: T-21 through T-27</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-30</span>
+  <div>
+    <p class="task-name">Build theme toggle and place in header + mobile drawer</p>
+    <p class="task-spec">"Default requirement: include light/dark/system theme toggle on all new sites" — ux-arch: ".theme-toggle with role='radiogroup', aria-label, arrow-key navigation"</p>
+    <p class="task-ac">AC: theme toggle renders in desktop header and mobile nav drawer; three options (light/dark/system) with correct aria-checked states; preference persists on reload via localStorage; arrow-key navigation working; no FOUC on return visit</p>
+    <p class="task-dep">Deps: T-11, T-22</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+</div>
+</div>
+
+<div class="sec">
+<p class="sh">Phase 4 — service pages + content <span style="font-size:11px;font-weight:400;color:var(--color-text-secondary)">weeks 5–8 · 35 pts</span></p>
+<div class="card" style="padding:0.85rem 1.1rem">
+
+<div class="phase-header ph4">
+  <p class="phase-title" style="color:#27500A">P4 — service pages, blog content, FAQ full build</p>
+  <span class="phase-meta">spec: "Dedicated Service Pages — Critical for Local SEO" + "Content Strategy"</span>
+</div>
+
+<div class="task">
+  <span class="task-id">T-31</span>
+  <div>
+    <p class="task-name">Create custom Stencil template for service pages + 301 redirects</p>
+    <p class="task-spec">"Dedicated Service Pages: /emergency-locksmith-nyc/ /key-duplication-nyc/ /lock-installation-nyc/ /electronic-locks-nyc/ /commercial-locksmith-nyc/ /security-cameras-nyc/" — tech: "301 redirect from /pages/service-name to /service-name"</p>
+    <p class="task-ac">AC: custom Stencil template created for service page type; all 6 URLs return HTTP 200 (or 301 that resolves to 200); breadcrumb component renders on each page; template includes phone CTA above fold; 301 redirect rules set in BC admin</p>
+    <p class="task-dep">Deps: T-20 · Blocker for: T-32, T-33, T-34</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">5</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-32</span>
+  <div>
+    <p class="task-name">Write and publish all 6 service page content</p>
+    <p class="task-spec">"Each page will have a unique keyword-optimized title, H1, meta description, schema markup, and clear CTA" — pages: emergency locksmith, key duplication, lock installation, electronic locks, commercial, security cameras</p>
+    <p class="task-ac">AC: each of 6 pages has unique &lt;title&gt;, unique &lt;h1&gt; containing NYC keyword, unique meta description ≤160 chars (no keyword stuffing); phone CTA present; minimum 300 words body copy; internal links to related service pages; client has approved copy</p>
+    <p class="task-dep">Deps: T-31 · Content: client must approve before publish</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">8</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-33</span>
+  <div>
+    <p class="task-name">Inject schema on all 6 service pages</p>
+    <p class="task-spec">"Article schema on all blog posts — builds E-E-A-T" + "FAQPage schema on the restored FAQ page" — each service page to have LocalBusiness + Service schema</p>
+    <p class="task-ac">AC: each service page has valid JSON-LD with @type Service + LocalBusiness; Google Rich Results Test returns no errors on all 6 pages; schema includes serviceType, areaServed, provider fields; FAQPage schema on service pages with 3–5 Q&amp;A per page</p>
+    <p class="task-dep">Deps: T-31, T-32</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-34</span>
+  <div>
+    <p class="task-name">Build and publish full FAQ page (15–20 Q&amp;A)</p>
+    <p class="task-spec">"15–20 common questions answered in clear, direct language · FAQPage schema implemented — directly feeds Google AI Overviews · Linked from the homepage and all service pages"</p>
+    <p class="task-ac">AC: /faqs/ contains 15–20 .faq-item accordion items; FAQPage JSON-LD covers all items; page linked from homepage FAQ preview and all 6 service pages; keyboard-accessible accordion; schema-faqpage.json spec questions all included</p>
+    <p class="task-dep">Deps: T-04, T-12, T-26</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">4</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-35</span>
+  <div>
+    <p class="task-name">Build contact form (Tally.so embed)</p>
+    <p class="task-spec">"No hero section with a primary call-to-action — no phone number or emergency button above the fold" (current state to fix); arch: "Tally.so embed works via &lt;iframe&gt; in custom page template — CSP-compatible"</p>
+    <p class="task-ac">AC: /contact-us/ page contains Tally.so iframe embed; form fields: name, phone, service type, message; submission sends email to client inbox; test submission confirmed; BC CSP allows Tally origin; no console errors on load</p>
+    <p class="task-dep">Deps: T-20 · Tally.so account configured</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-36</span>
+  <div>
+    <p class="task-name">Rebuild About Us page with timeline and dealer badges</p>
+    <p class="task-spec">"Visual timeline of company history from 1988 to present · Team introduction with professional photo and credentials · Authorized dealer badges: Mul-T-Lock and Medeco logos prominently displayed"</p>
+    <p class="task-ac">AC: /about-us/ has visual timeline from 1988 to present; Mul-T-Lock and Medeco dealer badge images present and alt-tagged; team section with photo placeholder (or real photo) and credentials; natural meta description (no keyword list); address and phone visible on page</p>
+    <p class="task-dep">Deps: T-20 · Requires: client timeline content + photos</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">4</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-37</span>
+  <div>
+    <p class="task-name">Publish 6 SEO blog articles with Article schema</p>
+    <p class="task-spec">"Publish 6 SEO-optimized articles: 'How to Choose a High-Security Lock for Your NYC Apartment' · 'What to Do If You're Locked Out in NYC' · 'How Much Does a Locksmith Cost in New York City?' · 'Mul-T-Lock vs Medeco: Which Lock Is Right for You?' · 'Best Electronic Locks for NYC Apartments 2026' · 'NYC Commercial Locksmith Services: What Businesses Need to Know'"</p>
+    <p class="task-ac">AC: all 6 articles published at specified titles (or close equivalent); each has unique &lt;title&gt;, H1, meta description; Article JSON-LD with datePublished, author, headline fields; minimum 600 words each; internal links to relevant service pages; client approval on all 6 prior to publish</p>
+    <p class="task-dep">Deps: T-20, blog post Stencil template with Article schema partial</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">8</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-38</span>
+  <div>
+    <p class="task-name">Add Open Graph / social sharing tags sitewide</p>
+    <p class="task-spec">"Open Graph / Social Sharing Tags — Missing sitewide — High" — audit finding</p>
+    <p class="task-ac">AC: all page templates include og:title, og:description, og:image, og:type, og:url meta tags; og:image resolves to accessible URL ≥1200×630px; validated with Facebook Sharing Debugger on homepage and one service page</p>
+    <p class="task-dep">Deps: T-20</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+</div>
+</div>
+
+<div class="sec">
+<p class="sh">Phase 5 — QA, analytics, handoff <span style="font-size:11px;font-weight:400;color:var(--color-text-secondary)">weeks 9–10 · 18 pts</span></p>
+<div class="card" style="padding:0.85rem 1.1rem">
+
+<div class="phase-header ph5">
+  <p class="phase-title" style="color:#3C3489">P5 — pre-launch QA, performance validation, handoff</p>
+  <span class="phase-meta">spec: UX Architecture implementation checklist + system arch compliance</span>
+</div>
+
+<div class="task">
+  <span class="task-id">T-39</span>
+  <div>
+    <p class="task-name">Full accessibility QA — all pages</p>
+    <p class="task-spec">"Run axe-core audit — zero critical violations · Tab through entire homepage keyboard-only · Screen reader test (NVDA/VoiceOver) on hero + FAQ · Verify focus indicators visible in both light and dark modes"</p>
+    <p class="task-ac">AC: axe-core audit run on homepage, all 6 service pages, /faqs/, /about-us/, /contact-us/, and one blog post; zero critical violations across all pages; all images have alt text; all form inputs have explicit labels outside text box; keyboard test documented</p>
+    <p class="task-dep">Deps: T-29, T-32, T-34, T-35, T-36, T-37</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">4</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-40</span>
+  <div>
+    <p class="task-name">Full schema validation — all page types</p>
+    <p class="task-spec">"Google Rich Results Test returns zero errors" — validate LocalBusiness, FAQPage, Article, and Service schemas across all relevant pages</p>
+    <p class="task-ac">AC: Google Rich Results Test run on homepage (LocalBusiness), /faqs/ (FAQPage), all 6 service pages (Service+FAQPage), and 2 blog posts (Article); zero errors on all; GSC Enhancement reports show no schema issues after 48h indexing</p>
+    <p class="task-dep">Deps: T-06, T-12, T-33, T-34, T-37</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill pc">critical</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-41</span>
+  <div>
+    <p class="task-name">Pre-launch performance audit and sign-off</p>
+    <p class="task-spec">"LCP under 2.5s on mobile · Core Web Vitals target — performance budget: CSS ~14KB gzipped"</p>
+    <p class="task-ac">AC: Lighthouse mobile audit on production URL (not localhost) shows LCP ≤2.5s, FID/INP ≤100ms, CLS ≤0.1; PageSpeed mobile score ≥70; confirmed on homepage, one service page, and /faqs/; CWV data submitted via GSC</p>
+    <p class="task-dep">Deps: T-28, T-32, T-34</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">3</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-42</span>
+  <div>
+    <p class="task-name">GA4 + GSC baseline report and handoff documentation</p>
+    <p class="task-spec">"Measurable increase in organic traffic and inbound lead volume · Analytics: GA4 + GTM dashboard · Monthly cadence" — deliverable: baseline measurement for 3–6 month expected results window</p>
+    <p class="task-ac">AC: GA4 dashboard created with phone_call_click, contact_form_submit, scroll_depth events visible; GSC property confirmed verified with sitemap indexed; Semrush/Ahrefs baseline ranking report pulled for target keywords; handoff document covers: LSA dispute process, NiceJob review workflow, Stencil push procedure, BC admin access for blog posts</p>
+    <p class="task-dep">Deps: T-05, T-08, T-09, T-17 · Client sign-off required</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">4</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-43</span>
+  <div>
+    <p class="task-name">Add CUSTOMISATIONS.md to theme repo</p>
+    <p class="task-spec">"Document all custom partial overrides in a CUSTOMISATIONS.md file committed to the theme repo. Treat the theme as a named fork, not a live upstream — no auto-updates."</p>
+    <p class="task-ac">AC: CUSTOMISATIONS.md committed to Stencil theme repo root; documents every file modified from base theme with reason; lists all custom partials created; lists all 301 redirect rules; instructions for stencil push procedure included</p>
+    <p class="task-dep">Deps: all development tasks complete</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill pm2">medium</span></div>
+</div>
+
+<div class="task">
+  <span class="task-id">T-44</span>
+  <div>
+    <p class="task-name">Verify Cloudflare WAF + HSTS active</p>
+    <p class="task-spec">"Cloudflare WAF: OWASP Core Ruleset enabled · HSTS preloading: max-age=31536000; includeSubDomains; preload · TLS 1.2 minimum enforced"</p>
+    <p class="task-ac">AC: CF dashboard shows WAF managed rules active with OWASP ruleset enabled; HSTS header present in curl response; SSL/TLS mode set to Full Strict; TLS 1.0/1.1 disabled; securityheaders.com scan returns minimum grade B</p>
+    <p class="task-dep">Deps: T-07 (CF Worker confirms CF in path) · T-19</p>
+  </div>
+  <div class="task-pts"><span class="pts-val">2</span><span class="pts-lbl">pts</span><span class="pill ph">high</span></div>
+</div>
+
+</div>
+</div>
+
+<div class="sec">
+<p class="sh">Work breakdown structure — effort by phase</p>
+<div class="card">
+  <div class="wbs-row">
+    <span class="wbs-id" style="font-weight:500;color:var(--color-text-primary)">Phase</span>
+    <span class="wbs-name" style="font-weight:500;color:var(--color-text-primary)">Description</span>
+    <span class="wbs-pts" style="color:var(--color-text-primary)">Pts</span>
+    <div class="wbs-bar-wrap"><span style="font-size:10px;color:var(--color-text-tertiary)">% total</span></div>
+  </div>
+  <div class="wbs-row">
+    <span class="wbs-id">P1 T01–12</span>
+    <span class="wbs-name">Technical triage — H1, schemas, sitemap, llms.txt, FAQs, GTM, a11y baseline</span>
+    <span class="wbs-pts">18</span>
+    <div class="wbs-bar-wrap"><div class="wbs-bar-bg"><div class="wbs-bar-fill" style="width:54%;background:#A32D2D"></div></div></div>
+  </div>
+  <div class="wbs-row">
+    <span class="wbs-id">P2 T13–19</span>
+    <span class="wbs-name">LSA setup, verification, NiceJob, Zapier, BC security hardening</span>
+    <span class="wbs-pts">18</span>
+    <div class="wbs-bar-wrap"><div class="wbs-bar-bg"><div class="wbs-bar-fill" style="width:54%;background:#854F0B"></div></div></div>
+  </div>
+  <div class="wbs-row">
+    <span class="wbs-id">P3 T20–30</span>
+    <span class="wbs-name">Homepage rebuild — CSS foundation, emergency bar, header, hero, services, testimonials, FAQ, footer, LCP, a11y, theme toggle</span>
+    <span class="wbs-pts">33</span>
+    <div class="wbs-bar-wrap"><div class="wbs-bar-bg"><div class="wbs-bar-fill" style="width:99%;background:#185FA5"></div></div></div>
+  </div>
+  <div class="wbs-row">
+    <span class="wbs-id">P4 T31–38</span>
+    <span class="wbs-name">Service pages, contact form, About Us, 6 blog articles, OG tags</span>
+    <span class="wbs-pts">36</span>
+    <div class="wbs-bar-wrap"><div class="wbs-bar-bg"><div class="wbs-bar-fill" style="width:100%;background:#3B6D11"></div></div></div>
+  </div>
+  <div class="wbs-row">
+    <span class="wbs-id">P5 T39–44</span>
+    <span class="wbs-name">Full a11y QA, schema validation, performance audit, analytics handoff, docs, security sign-off</span>
+    <span class="wbs-pts">18</span>
+    <div class="wbs-bar-wrap"><div class="wbs-bar-bg"><div class="wbs-bar-fill" style="width:54%;background:#3C3489"></div></div></div>
+  </div>
+  <div class="div"></div>
+  <div class="wbs-row">
+    <span class="wbs-id" style="font-weight:500">TOTAL</span>
+    <span class="wbs-name" style="font-weight:500">44 tasks · ~6 developer-weeks at average 4 pts/day</span>
+    <span class="wbs-pts" style="font-size:15px;font-weight:500">123</span>
+    <div class="wbs-bar-wrap"></div>
+  </div>
+</div>
+</div>
+
+<div class="sec">
+<p class="sh">Critical path</p>
+<div class="card">
+  <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 10px">The minimum task chain that determines earliest possible launch date. Any delay on a critical path task delays launch by the same duration.</p>
+  <div class="cp-row"><span class="cp-id">T-19</span><span class="cp-name">BC security hardening (MFA, tokens)</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-01</span><span class="cp-name">Homepage H1 keyword content</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-11</span><span class="cp-name">theme-manager.js loaded in &lt;head&gt;</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-20</span><span class="cp-name">CSS foundation files imported into Stencil</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-22</span><span class="cp-name">Sticky header — logo, nav, phone pill</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-23</span><span class="cp-name">Hero section — H1, phone CTA, trust bar</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-28</span><span class="cp-name">LCP &lt;2.5s validation (mobile Lighthouse)</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-31</span><span class="cp-name">Service page Stencil template + 301 redirects</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-32</span><span class="cp-name">6 service page content written + published</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-34</span><span class="cp-name">Full FAQ page (15–20 Q&amp;A + schema)</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-39</span><span class="cp-name">Full accessibility QA — all pages</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-40</span><span class="cp-name">Full schema validation — all page types</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row"><span class="cp-id">T-41</span><span class="cp-name">Performance audit + sign-off (production URL)</span><span class="cp-arrow">→</span></div>
+  <div class="cp-row" style="border-bottom:none"><span class="cp-id">T-42</span><span class="cp-name">GA4 baseline report + client handoff</span><span class="cp-arrow" style="color:#3B6D11"><i class="ti ti-check" aria-hidden="true"></i></span></div>
+  <div class="div"></div>
+  <p style="font-size:11px;color:var(--color-text-secondary);margin:0">Parallel fast tracks (do not delay critical path): T-05 (sitemap) · T-07 (llms.txt) · T-08 (GTM) · T-13→T-18 (LSA — start week 1 for verification SLA) · T-25 (testimonials) · T-37 (blog articles — content writing can begin week 3)</p>
+</div>
+</div>
+
+<div class="sec">
+<p class="sh">Risk register</p>
+<div class="card">
+
+<div class="risk-row">
+  <div class="risk-dot rd-h"></div>
+  <div>
+    <p class="risk-name">LSA Google Guaranteed verification delay</p>
+    <p class="risk-src">Source: "LSA verification delay — Google Guaranteed background check can take 2–4 weeks" (Tech Stack Assessment ADR)</p>
+    <p class="risk-mit">Mitigation: initiate T-13 and T-14 in week 1, parallel to all other work. If delayed past week 4, LSA live date slips but organic work continues unblocked. Do not wait for badge before publishing homepage.</p>
+  </div>
+  <span class="pill pc" style="flex-shrink:0;margin-top:2px">high</span>
+</div>
+
+<div class="risk-row">
+  <div class="risk-dot rd-h"></div>
+  <div>
+    <p class="risk-name">Client content approval delays (service pages + blog)</p>
+    <p class="risk-src">Source: T-32 (8 pts) and T-37 (8 pts) — "client must approve copy before publish" — combined 16 pts gated on client response time</p>
+    <p class="risk-mit">Mitigation: send content briefs to client in week 2 before writing begins. Set explicit 5-business-day review SLA in engagement agreement. Build articles in order of LSA priority (emergency locksmith first). Publish approved articles immediately; do not batch.</p>
+  </div>
+  <span class="pill pc" style="flex-shrink:0;margin-top:2px">high</span>
+</div>
+
+<div class="risk-row">
+  <div class="risk-dot rd-h"></div>
+  <div>
+    <p class="risk-name">Cloudflare DNS not proxied — blocks llms.txt deployment</p>
+    <p class="risk-src">Source: "llms.txt workaround requires domain proxied through Cloudflare. If not on Cloudflare, requires nameserver migration" (Tech Stack Assessment)</p>
+    <p class="risk-mit">Mitigation: audit DNS provider in week 1 (T-07 dependency). If not on Cloudflare: use BC 301 redirect to GitHub Gist raw URL as fallback — lower reliability but zero migration risk. Document decision before proceeding.</p>
+  </div>
+  <span class="pill pc" style="flex-shrink:0;margin-top:2px">high</span>
+</div>
+
+<div class="risk-row">
+  <div class="risk-dot rd-m"></div>
+  <div>
+    <p class="risk-name">BC CSP blocking Tally.so iframe</p>
+    <p class="risk-src">Source: "BigCommerce applies CSP headers that can block certain iframe embed origins. Tally.so confirmed compatible, but must be tested" (System Architecture)</p>
+    <p class="risk-mit">Mitigation: test T-35 in BC staging store before production deploy. If CSP blocks Tally: whitelist origin via Cloudflare Transform Rules response header injection. Do not use JotForm or Typeform as substitutes without re-testing.</p>
+  </div>
+  <span class="pill ph" style="flex-shrink:0;margin-top:2px">medium</span>
+</div>
+
+<div class="risk-row">
+  <div class="risk-dot rd-m"></div>
+  <div>
+    <p class="risk-name">Stencil theme fork conflicts on BC update</p>
+    <p class="risk-src">Source: "Heavy Stencil customisation creates a theme fork that diverges from BC's upstream theme updates" (Tech Stack Assessment risk ADR-008)</p>
+    <p class="risk-mit">Mitigation: complete T-43 (CUSTOMISATIONS.md) before handoff. Disable auto theme updates in BC admin. Schedule theme update review at 18-month checkpoint alongside CMS migration assessment.</p>
+  </div>
+  <span class="pill ph" style="flex-shrink:0;margin-top:2px">medium</span>
+</div>
+
+<div class="risk-row">
+  <div class="risk-dot rd-m"></div>
+  <div>
+    <p class="risk-name">LCP target missed — BC Stencil asset pipeline constraints</p>
+    <p class="risk-src">Source: "LCP target: template discipline, not a platform gap" (Tech Stack Assessment) — Webpack 4 in Stencil; no automatic critical CSS extraction</p>
+    <p class="risk-mit">Mitigation: T-28 is a hard gate before T-31. If LCP exceeds 2.5s after hero preload + lazy loading: (1) audit third-party scripts loaded before GTM; (2) move Google Fonts to self-hosted with font-display:optional; (3) defer non-hero images to IntersectionObserver.</p>
+  </div>
+  <span class="pill ph" style="flex-shrink:0;margin-top:2px">medium</span>
+</div>
+
+<div class="risk-row" style="border-bottom:none">
+  <div class="risk-dot rd-l"></div>
+  <div>
+    <p class="risk-name">25-review target not met in 90 days</p>
+    <p class="risk-src">Source: "Target: 25+ new Google reviews within 90 days of launch" (LSA proposal) — "UX Research: 71% would leave review if prompted within 1 hour" but requires technician compliance</p>
+    <p class="risk-mit">Mitigation: T-17 and T-18 complete before launch so automation is active from day one. Train technicians on job-close trigger in week 4. Review velocity monitored monthly. If below pace at day 45: add manual follow-up call for recent jobs.</p>
+  </div>
+  <span class="pill pg" style="flex-shrink:0;margin-top:2px">low</span>
+</div>
+
+</div>
+</div>
+
+<div class="ft">
+  <div>
+    <p class="ft-meta">Comprehensive Task List v1.0 · ASK Locksmith, Inc. · June 2026</p>
+    <p class="ft-meta">44 tasks · all spec-sourced · dependencies mapped · no scope creep</p>
+  </div>
+  <span class="ft-role"><i class="ti ti-list-check" aria-hidden="true" style="font-size:13px;vertical-align:-1px;margin-right:4px"></i>Senior Project Manager</span>
+</div>
+
+</div>
